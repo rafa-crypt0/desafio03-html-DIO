@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de projeto DIO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            background-color: #1A1A2E;
+            padding: 20px;
+            text-align: center;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #2D1B69;
+            justify-content: center;
+        }
+
+        nav a {
+            background-color: #4A2F8A;
+            color:#E8D5B7;
+            text-decoration: none;     /* remove o sublinhado */
+            color: white;
+            background-color: #1565C0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #C9A84C; /* escurece ao passar o mouse */
+            color:#1A1A2E;
+        }
+
+        /* main e aside lado a lado */
+        .container {
+            display: flex;
+            gap: 10px;
+        }    
+
+        main {
+            background-color: #FDF6EC;
+            padding: 20px;
+            min-height: 500px;
+            gap: 10px;
+            flex: 1;
+        }
+
+         main h2 {
+            margin-bottom: 10px;
+        }
+
+        main p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        main img {
+            max-width: 100%;
+            margin: 10px 0;
+        }
+
+        aside {
+            background-color: #2D1B69;
+            padding: 20px;
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        footer {
+            background-color: #1A1A2E;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1,h2,h3,h4,h5,h6 {
+            text-align: center;
+        }
+
+        h3 {
+             border-radius: 8px;
+        }
+
+        h1,h4,h5 {
+            color:#E8D5B7;
+        }
+        
+        table, th, td {
+            border:1px solid black;
+        }
+
+        .card {
+            background: #fff;
+            border: 2px solid #E8D5B7;
+            border-radius: 8px;
+            padding: 16px;
+            max-width: 650px;
+            overflow: hidden; /* importante pra conter o float */
+            margin: 0 auto; /*  centraliza horizontalmente */
+        }
+
+        .card img {
+            float: right;    
+            width: 200px;           /* largura fixa pra imagem não dominar */
+            border-radius: 6px;
+            margin-left: 16px;         /* impede a imagem de encolher */
+        }
+
+        .card p {
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .video-wrapper {
+            float: right;        /* vai pra direita como a imagem do cachorro */
+            width: 280px;        /* largura que couber no seu card */
+            margin-left: 16px;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;         /* ocupa 100% do wrapper */
+            height: 180px;       /* altura proporcional pra vídeo vertical */
+            border-radius: 8px;
+        }
+
+        /* classe base com tudo que é igual */
+        .secao {
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(19, 19, 19, 0.1);
+            border: 3px solid #E8D5B7;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* classes modificadoras só com a cor */
+        .secao-marrom  { background-color: #5D4037; }
+        .secao-azul    { background-color: #FDF6EC; }
+        .secao-verde   { background-color: #2E7D32; }
+        .secao-roxo    { background-color: #4A148C; }
+
+        .imagem-centro {
+           border-radius: 10px;
+            box-shadow: 0 10px 15px rgba(19, 19, 19, 0.1);
+            border: 1px solid #b2b5d1;
+            padding: 10px; 
+        }
+
+        table {
+            background-color: #2D1B69; /* cor de fundo da tabela */
+            border-collapse: collapse;  /* remove o espaço duplo entre bordas */
+            width: 100%;
+        }
+
+        table th {
+            color: #E8D5B7;            /* cor da letra */
+            padding: 8px 12px;         /* espaço interno das células */
+            border: 1px solid #C9A84C; /* cor da borda dourada */
+        }
+
+        /* zebrado — linhas alternadas com cor diferente */
+        table tr:nth-child(even) {
+            background-color: #4A2F8A;
+        }
+
+        table tr:hover {
+            background-color: #C9A84C; /* dourado ao passar o mouse */
+            color: #1A1A2E;
+        }
+
+    </style>
+     
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>(Des)Informação do Shih Tzu</h1>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#historico">Breve Historico</a> 
+        <a href="#fatos">Fatos Historicos</a>
+        <a href="#dias">Dias Atuais</a>
+        <a href="#refe">Referências</a>
+    </nav>
+
+    <div class="container">
+
+        <main>
+            <div class="secao secao-azul" id="historico">
+                <h2 class="card">Breve Historico</h2><br>
+                <div class="card">
+                
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/dOoFhCMJt4E" 
+                    title="Qual a origem do Shih Tzu?" 
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p>O nome Shih Tzu vem da palavra 
+                    chinesa 獅子, que significa "Leão", 
+                    pois a raça, assim como o Pequinês,
+                    foi cruzada para se parecer com o 
+                    leão na arte oriental tradicional.
+                    O nome Shih Tzu é a romanização 
+                    Wade-Giles da palavra em Mandarim
+                    para Leão. A raça Pequinesa 
+                    também é chamada de Cão-Leão em 
+                    chinês.
+                </p>
+                <p>
+                    Os primeiros cães da raça foram importantes
+                    para o mundo inteiro, participaram de diversas 
+                    batalhas historicas, por exemplo na batalha dos
+                    300 de esparta, do lado dos 300 havia 1 Shih Tzu 
+                    este que foi o maior responsável por abates na batalha.
+                </p>
+                <p>
+                    Agora nos dias atuais como já não são mais necessários
+                    seus serviços o grande Shih Tzu ou Cão-Leão se bem o correto 
+                    seria Drgão, ele passa os dias a projeter os lares 
+                    e seus humanos.
+                </p>
+                </div><br>
+            </div>
+            <div class="secao secao-azul" id="fatos"> 
+                <h2 class="card">Fatos Historicos</h2><br>
+            
+                <div class="card"> <!--imagem e fotos primeira guerra-->
+                    <img src="/recriandoPagina/assets/imagens/guerra02.jpg" alt="Na imagem a um Shih Tzu de uniforme de guerra">
+                    <p>Os primeiros cães da raça Shih Tzu
+                        foram importados para a Europa (Inglaterra e Noruega) nas décadas de 1920 e 1930.
+                    </p>
+                    <p> Foram convocados para a prmeira guerra mundial, foram de grande valia, 
+                        farejavam bombas, atiravam nos calcanhares dos inimigos 
+                        <s>pediam festa na barriguinha</s>, ajudavam os soldados a
+                        aliviar o stresse. Na imagem a seguir podemos ver um desses
+                        bravos herois.
+                    </p>
+                
+                </div><br><!--outra guerra-->
+                <div class="card">
+                    <img src="/recriandoPagina/assets/imagens/guerra.jpg">
+                    <p>Mais uma vez ajudando os humanos nas suas guerras, será quando vão entender que a vida
+                        pode ser só festa na barriguinha, dormir e passsear com seu melhor Aumigo.
+                    </p>
+                </div><br>
+                <div class="card"> <!--lutas de jiu jtsu-->
+                    <img src="/recriandoPagina/assets/imagens/lutas.jpg" alt="Dois Shih Tzu com quimono, praticando jiujitsu">
+                    <p>Algumas pessoas não sabem ao certo quem crio o JIujtsi, mas na imagem podemos ver dois Shih Tzu treinando
+                        diz a lenda que eles que ensinaram os greicers no Brasil.
+                    </p>
+                
+                </div><br>
+            </div>
+            <div class="secao secao-azul" id="fatos">
+                <h2 class="card">Dias Atuais</h2><br>
+
+                <div class="card"><!--policial-->
+                    <img src="/recriandoPagina/assets/imagens/trabalho.jpg">
+                    <p>Descansando um pouco após correr atrás de criminosos por <s> 5 min</s> 36 horas sem parar
+                        nem para beber água ou comer petisco. <s>Quero minha vó</s> Mais um dia de luta.
+                    </p>
+                
+                </div><br>
+
+                <div class="card"><!--ifood-->
+                    <img src="/recriandoPagina/assets/imagens/trabalho02.jpg">
+                    <p>Ração e PetShop estão cada vez mais caros, então temos que ajudar nas despesas
+                        tragico. Deveriam trabalhar mais, tenho que <s>dormir</s> cuidar da casa.
+                    </p>
+                
+                </div><br>
+
+                <div class="card"><!--fabrica-->
+                    <img src="/recriandoPagina/assets/imagens/trabalho03.jpg">
+                    <p> o grande misterio foi revelado, o motivo de nossas patas terem cheiro de chetoos
+                        estamos sempre trabalhando.
+                    </p>
+                </div>
+            </div>
+
+            <div class="secao secao-azul" id="refe">
+                <h3 class="card">Referências</h3><br>
+                <div class="card">
+                    <img src="/recriandoPagina/assets/imagens/sussego.jpg">
+                    <p>Sr. Fofura, PHD em historia inventadas, mestre em dormir, profissional 
+                        da preguisa e senhor da casa. Acumula diversos livros e artigos sobre seus antepasdos
+                        foi de grande valia para os fatos disponibilizando imagens.
+                    </p>
+                </div><br>
+                <div class="card">
+                    <img src="/recriandoPagina/assets/imagens/passeio.jpg">
+                    <p> Professora e pesquisadora Indiana Joana. É uma grande exploradora da vizinhança
+                        e de todo mundo, adora passear e colher informações, contribuiu muito para está matéria
+                        como revisora geral.
+                    </p>
+                </div>
+            </div>
+
+        
+        </main>
+
+        <aside>
+            <h3 style="background-color:#5b43a8">Exemplar</h3><br> 
+            <img class="imagem-centro" src="/recriandoPagina/assets/imagens/divando.jpg" alt="Imagem do Shih Tzu"><br>
+            <h3 style="background-color:#5b43a8">Caracteristicas</h3><br>
+            <table>
+                <tr>
+                    <th>Peso:</th>
+                    <th>4,5 - 8kg</th>
+                </tr>
+                <tr>
+                    <th>Altura:</th>
+                    <th>Hoje 27cm antes 3m</th>
+                </tr>
+                <tr>
+                    <th>Patas:</th>
+                    <th>Cheiro de Chetoos</th>
+                </tr>
+                <tr>
+                    <th>Vida:</th>
+                    <th>Tranquila e Boa</th>
+                </tr>
+            </table>        
+        </aside>
+    </div>
+
+    <footer>
+        <h4>Projeto recriando página</h4>
+        <h5>Rafael Andrade Paiva</h5>
+        <a href="https://github.com/rafa-crypt0" target="_blank"><h5>Meu GitHub</h5></a>
+    </footer>
+
+    
+</body>
+</html>
